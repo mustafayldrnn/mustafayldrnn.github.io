@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Mustafa Yıldırım - Bilgisayar Mühendisliği öğrencisi kişisel portfolyo sitesi">
+  <title>Mustafa Yıldırım | Ana Sayfa</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a href="index.html" class="logo">Mustafa<span>.dev</span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Menüyü aç/kapat" aria-expanded="false" aria-controls="mainNav">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="main-nav" id="mainNav" aria-label="Ana menü">
+      <ul>
+        <li><a href="index.html" aria-current="page">Ana Sayfa</a></li>
+        <li><a href="projeler.html">Projeler</a></li>
+        <li><a href="ozgecmis.html">Özgeçmiş</a></li>
+        <li><a href="iletisim.html">İletişim</a></li>
+      </ul>
+    </nav>
+    <button class="theme-toggle" id="themeToggle" aria-label="Karanlık modu aç/kapat">🌙</button>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <img src="img/profil.jpg" alt="Mustafa Yıldırım'ın vesikalık fotoğrafı" class="hero-photo" width="160" height="200">
+      <div class="hero-text">
+        <p class="hero-greeting">Merhaba, ben</p>
+        <h1 id="hero-title">Mustafa Yıldırım</h1>
+        <p class="hero-role">Bilgisayar Mühendisliği Öğrencisi</p>
+        <p class="hero-summary">
+          Recep Tayyip Erdoğan Üniversitesi'nde Bilgisayar Mühendisliği okuyorum.
+          Algoritmalar, veri yapıları ve mobil uygulama geliştirme ile ilgileniyorum.
+        </p>
+        <div class="hero-actions">
+          <a href="projeler.html" class="btn btn-primary">Projelerimi Gör</a>
+          <a href="iletisim.html" class="btn btn-outline">İletişime Geç</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="about" aria-labelledby="about-title">
+      <h2 id="about-title">Hakkımda</h2>
+      <p>
+        Algoritmalar, veri yapıları ve bilgisayar mimarisi konularında temel bilgiye sahibim.
+        Üniversite projeleri ve TÜBİTAK 2209-B kapsamındaki sanayi odaklı bir proje ile
+        yazılım geliştirme deneyimi kazandım. Öğrenmeye açık, sorumluluk almayı seven
+        ve takım çalışmasına aktif katkı sunan biriyim.
+      </p>
+    </section>
+
+    <section class="featured" aria-labelledby="featured-title">
+      <h2 id="featured-title">Öne Çıkan Projeler</h2>
+      <!-- Kartlar JavaScript ile data/projects.json dosyasından oluşturulacak -->
+      <div class="project-grid" id="featuredProjects"></div>
+      <a href="projeler.html" class="btn btn-outline">Tüm Projeler</a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 Mustafa Yıldırım</p>
+    <ul class="footer-links">
+      <li><a href="mailto:mustafayldrrn@gmail.com">E-posta</a></li>
+      <li><a href="https://github.com/mustafayldrnn" target="_blank" rel="noopener">GitHub</a></li>
+    </ul>
+  </footer>
+</body>
+</html>
