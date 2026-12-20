@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Mustafa Yıldırım projeleri ve GitHub depoları">
+  <title>Mustafa Yıldırım | Projeler</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a href="index.html" class="logo">Mustafa<span>.dev</span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Menüyü aç/kapat" aria-expanded="false" aria-controls="mainNav">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="main-nav" id="mainNav" aria-label="Ana menü">
+      <ul>
+        <li><a href="index.html">Ana Sayfa</a></li>
+        <li><a href="projeler.html" aria-current="page">Projeler</a></li>
+        <li><a href="ozgecmis.html">Özgeçmiş</a></li>
+        <li><a href="iletisim.html">İletişim</a></li>
+      </ul>
+    </nav>
+    <button class="theme-toggle" id="themeToggle" aria-label="Karanlık modu aç/kapat">🌙</button>
+  </header>
+
+  <main>
+    <section class="page-intro" aria-labelledby="projects-title">
+      <h1 id="projects-title">Projelerim</h1>
+      <p>Üniversite ve kişisel projelerim. Teknolojiye göre filtreleyebilir, arama yapabilir ve beğendiklerini favorilere ekleyebilirsin.</p>
+    </section>
+
+    <section class="project-tools" aria-label="Arama ve filtreleme">
+      <label for="projectSearch" class="visually-hidden">Projelerde ara</label>
+      <input type="search" id="projectSearch" placeholder="Proje ara..." autocomplete="off">
+      <!-- Filtre butonları JavaScript ile oluşturulacak -->
+      <div class="filter-buttons" id="filterButtons" role="group" aria-label="Teknoloji filtresi"></div>
+    </section>
+
+    <section aria-labelledby="list-title">
+      <h2 id="list-title" class="visually-hidden">Proje listesi</h2>
+      <p class="status" id="projectStatus" aria-live="polite"></p>
+      <div class="project-grid" id="projectList"></div>
+    </section>
+
+    <section class="github-repos" aria-labelledby="repos-title">
+      <h2 id="repos-title">GitHub Depolarım</h2>
+      <!-- GitHub API'den fetch ile çekilecek -->
+      <p class="status" id="repoStatus" aria-live="polite"></p>
+      <ul class="repo-list" id="repoList"></ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 Mustafa Yıldırım</p>
+    <ul class="footer-links">
+      <li><a href="mailto:mustafayldrrn@gmail.com">E-posta</a></li>
+      <li><a href="https://github.com/mustafayldrnn" target="_blank" rel="noopener">GitHub</a></li>
+    </ul>
+  </footer>
+</body>
+</html>
