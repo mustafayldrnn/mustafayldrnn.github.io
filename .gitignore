@@ -1,0 +1,12 @@
+# Git dışında tutulanlar
+*.bat
+notlar.txt
+_parcalar/
+
+# Yapay zekâ / editör araç klasörleri
+.agent/
+.agents/
+.claude/
+.gemini/
+.impeccable/
+skills-lock.json
