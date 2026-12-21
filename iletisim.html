@@ -4,86 +4,108 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Mustafa Yıldırım ile iletişime geçin">
-  <title>Mustafa Yıldırım | İletişim</title>
+  <title>İletişim | Mustafa Yıldırım</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Schibsted+Grotesk:wght@500;600;700&display=swap">
   <link rel="stylesheet" href="css/style.css">
   <script src="js/main.js" defer></script>
 </head>
 <body>
+  <a class="skip-link" href="#icerik">İçeriğe geç</a>
   <header class="site-header">
-    <a href="index.html" class="logo">Mustafa<span>.dev</span></a>
-    <button class="menu-toggle" id="menuToggle" aria-label="Menüyü aç/kapat" aria-expanded="false" aria-controls="mainNav">
-      <span></span><span></span><span></span>
-    </button>
-    <nav class="main-nav" id="mainNav" aria-label="Ana menü">
-      <ul>
-        <li><a href="index.html">Ana Sayfa</a></li>
-        <li><a href="projeler.html">Projeler</a></li>
-        <li><a href="ozgecmis.html">Özgeçmiş</a></li>
-        <li><a href="iletisim.html" aria-current="page">İletişim</a></li>
-      </ul>
-    </nav>
-    <button class="theme-toggle" id="themeToggle" aria-label="Karanlık modu aç/kapat">🌙</button>
+    <div class="container header-inner">
+      <a href="index.html" class="logo">Mustafa Yıldırım</a>
+      <nav class="main-nav" id="mainNav" aria-label="Ana menü">
+        <ul>
+          <li><a href="index.html">Ana Sayfa</a></li>
+          <li><a href="ozgecmis.html">Özgeçmiş</a></li>
+          <li><a href="projeler.html">Projeler</a></li>
+          <li><a href="iletisim.html" aria-current="page">İletişim</a></li>
+        </ul>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Temayı değiştir">Açık tema</button>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Menüyü aç/kapat" aria-expanded="false" aria-controls="mainNav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
   </header>
 
-  <main>
-    <section class="page-intro" aria-labelledby="contact-title">
-      <h1 id="contact-title">İletişim</h1>
-      <p>Staj, proje veya iş birliği için bana aşağıdaki formdan ulaşabilirsin.</p>
-    </section>
+  <main id="icerik">
+    <div class="container page-head">
+      <div>
+        <h1 class="display">İletişim</h1>
+        <p class="page-sub">Staj, proje veya iş birliği için aşağıdaki formdan bana ulaşabilirsin.</p>
+      </div>
+    </div>
 
-    <section class="contact-layout" aria-label="İletişim formu ve bilgileri">
+    <div class="container contact-layout">
       <form class="contact-form" id="contactForm" novalidate>
-        <div class="form-group">
-          <label for="name">Ad Soyad</label>
-          <input type="text" id="name" name="name" required minlength="3" autocomplete="name">
-          <span class="error-message" id="nameError" aria-live="polite"></span>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="name" class="field-label">Ad Soyad</label>
+            <input type="text" id="name" name="name" class="input" required minlength="3" autocomplete="name">
+            <p class="form-hint"><span class="error-message" id="nameError" aria-live="polite"></span></p>
+          </div>
+
+          <div class="form-group">
+            <label for="email" class="field-label">E-posta</label>
+            <input type="email" id="email" name="email" class="input" required autocomplete="email">
+            <p class="form-hint"><span class="error-message" id="emailError" aria-live="polite"></span></p>
+          </div>
         </div>
 
         <div class="form-group">
-          <label for="email">E-posta</label>
-          <input type="email" id="email" name="email" required autocomplete="email">
-          <span class="error-message" id="emailError" aria-live="polite"></span>
-        </div>
-
-        <div class="form-group">
-          <label for="subject">Konu</label>
-          <select id="subject" name="subject" required>
+          <label for="subject" class="field-label">Konu</label>
+          <select id="subject" name="subject" class="select" required>
             <option value="">Seçiniz</option>
             <option value="staj">Staj</option>
             <option value="proje">Proje</option>
             <option value="diger">Diğer</option>
           </select>
-          <span class="error-message" id="subjectError" aria-live="polite"></span>
+          <p class="form-hint"><span class="error-message" id="subjectError" aria-live="polite"></span></p>
         </div>
 
         <div class="form-group">
-          <label for="message">Mesaj</label>
-          <textarea id="message" name="message" rows="6" required minlength="20" maxlength="1000"></textarea>
-          <span class="char-count" id="charCount">0 / 1000</span>
-          <span class="error-message" id="messageError" aria-live="polite"></span>
+          <label for="message" class="field-label">Mesaj</label>
+          <textarea id="message" name="message" class="input textarea" rows="6" required minlength="20" maxlength="1000"></textarea>
+          <p class="form-hint">
+            <span class="error-message" id="messageError" aria-live="polite"></span>
+            <span class="char-count" id="charCount">0 / 1000</span>
+          </p>
         </div>
 
-        <button type="submit" class="btn btn-primary">Gönder</button>
-        <p class="form-success" id="formSuccess" role="status"></p>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Mesajı gönder</button>
+          <p class="form-success" id="formSuccess" role="status"></p>
+        </div>
       </form>
 
       <aside class="contact-info" aria-labelledby="info-title">
         <h2 id="info-title">Diğer Kanallar</h2>
-        <ul>
-          <li><a href="mailto:mustafayldrrn@gmail.com">mustafayldrrn@gmail.com</a></li>
-          <li><a href="https://github.com/mustafayldrnn" target="_blank" rel="noopener">GitHub</a></li>
-          <li>Rize, Türkiye</li>
-        </ul>
+        <dl class="contact-list">
+          <dt>E-posta</dt>
+          <dd><a href="mailto:mustafayldrrn@gmail.com">mustafayldrrn@gmail.com</a></dd>
+          <dt>Telefon</dt>
+          <dd><a href="tel:+905447105608">+90 544 710 56 08</a></dd>
+          <dt>GitHub</dt>
+          <dd><a href="https://github.com/mustafayldrnn" target="_blank" rel="noopener">github.com/mustafayldrnn</a></dd>
+          <dt>Konum</dt>
+          <dd>Rize, Türkiye</dd>
+        </dl>
+        <p class="contact-note">Mesajlarına genellikle 1-2 gün içinde dönüş yaparım.</p>
       </aside>
-    </section>
+    </div>
   </main>
 
   <footer class="site-footer">
-    <p>&copy; 2026 Mustafa Yıldırım</p>
-    <ul class="footer-links">
-      <li><a href="mailto:mustafayldrrn@gmail.com">E-posta</a></li>
-      <li><a href="https://github.com/mustafayldrnn" target="_blank" rel="noopener">GitHub</a></li>
-    </ul>
+    <div class="container footer-inner">
+      <p>&copy; 2026 Mustafa Yıldırım · CEN303 Web Mobil Programlama</p>
+      <ul class="footer-links">
+        <li><a href="mailto:mustafayldrrn@gmail.com">E-posta</a></li>
+        <li><a href="https://github.com/mustafayldrnn" target="_blank" rel="noopener">GitHub</a></li>
+      </ul>
+    </div>
   </footer>
 </body>
 </html>
