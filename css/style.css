@@ -486,3 +486,162 @@ a {
   gap: 1rem 2rem;
   margin-bottom: 3.4rem;
 }
+
+/* ---------- 4) Proje kartları ---------- */
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 520px), 1fr));
+  gap: 2.6rem;
+}
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg);
+  overflow: hidden;
+  transition: transform var(--transition), border-color var(--transition);
+}
+
+.project-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--muted);
+}
+
+/* Kartın üstündeki açık renkli "kapak" alanı */
+.card-poster {
+  padding: 1.5rem;
+  background: var(--paper);
+  color: var(--paper-ink);
+}
+
+.poster-frame {
+  display: flex;
+  flex-direction: column;
+  min-height: 320px;
+  border: 1px solid var(--paper-line);
+}
+
+.poster-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.2rem 1.5rem;
+  border-bottom: 1px solid var(--paper-line);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.poster-title {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  max-width: 15ch;
+  padding: 1.5rem;
+  font-size: clamp(1.6rem, 2.4vw, 1.95rem);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.poster-foot {
+  padding: 1.15rem 1.5rem;
+  border-top: 1px solid var(--paper-line);
+  font-size: 0.85rem;
+}
+
+/* Kartın koyu gövdesi */
+.card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 2.2rem 1.9rem 1.6rem;
+}
+
+.card-meta {
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+}
+
+.card-category {
+  color: var(--accent);
+  font-family: var(--font-heading);
+  font-weight: 600;
+}
+
+.card-body h3 {
+  margin-top: 0.7rem;
+  font-size: 1.45rem;
+}
+
+.card-body > p:not(.card-meta) {
+  margin-top: 0.9rem;
+  color: var(--muted);
+  font-size: 1.1rem;
+}
+
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1.6rem;
+}
+
+.tag {
+  padding: 0.25rem 0.65rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-top: auto;
+  padding-top: 1.4rem;
+  border-top: 1px solid var(--line);
+  transform: translateY(0);
+}
+
+.card-body .tag-list + .card-footer {
+  margin-top: 1.6rem;
+}
+
+.fav-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.35rem 0;
+  background: none;
+  border: 0;
+  color: var(--muted);
+  font-family: var(--font-heading);
+  font-weight: 600;
+  cursor: pointer;
+  transition: color var(--transition);
+}
+
+.fav-btn:hover,
+.fav-btn[aria-pressed="true"] {
+  color: var(--accent);
+}
+
+.card-link {
+  color: var(--text);
+  font-family: var(--font-heading);
+  font-weight: 600;
+  text-decoration: none;
+  transition: color var(--transition);
+}
+
+.card-link:hover {
+  color: var(--accent);
+}
