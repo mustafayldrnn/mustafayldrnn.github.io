@@ -1012,3 +1012,204 @@ a {
   border-top: 1px solid var(--line);
   color: var(--muted);
 }
+
+/* ---------- 7) Animasyon ---------- */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+main > * {
+  animation: fadeUp 500ms ease both;
+}
+
+main > *:nth-child(2) {
+  animation-delay: 80ms;
+}
+
+main > *:nth-child(3) {
+  animation-delay: 160ms;
+}
+
+/* Hareket azaltma tercihine saygı */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---------- Duyarlı tasarım: tablet (991px ve altı) ---------- */
+@media (max-width: 991px) {
+  .hero,
+  .split,
+  .cv-layout,
+  .contact-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-text {
+    padding-right: 0;
+    border-right: 0;
+  }
+
+  .hero-card {
+    display: grid;
+    grid-template-columns: 150px 1fr;
+    gap: 2rem;
+    align-items: start;
+  }
+
+  .hero-card img {
+    width: 150px;
+  }
+
+  .hero-card .fact-list {
+    margin-top: 0;
+  }
+
+  .cv-side {
+    padding-right: 0;
+    border-right: 0;
+    padding-bottom: 2.5rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .contact-info {
+    padding-left: 0;
+    border-left: 0;
+    padding-top: 2.5rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .project-tools {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .project-tools .search-field {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ---------- Duyarlı tasarım: telefon (767px ve altı) ---------- */
+@media (max-width: 767px) {
+  :root {
+    --header-height: 68px;
+  }
+
+  .header-inner {
+    gap: 0.75rem;
+  }
+
+  .menu-toggle {
+    display: flex;
+  }
+
+  /* Menü telefonda başlığın altında açılır */
+  .main-nav {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+    max-height: 0;
+    overflow: hidden;
+    visibility: hidden;
+    transition: max-height 250ms ease, visibility 250ms;
+  }
+
+  .main-nav.open {
+    max-height: 20rem;
+    visibility: visible;
+  }
+
+  .main-nav ul {
+    flex-direction: column;
+    gap: 0;
+    padding: 0.5rem var(--gutter) 1rem;
+  }
+
+  .main-nav a {
+    padding-block: 0.8rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .main-nav a[aria-current="page"] {
+    border-bottom-color: var(--accent);
+  }
+
+  .theme-toggle {
+    font-size: 0.85rem;
+    padding: 0 0.75rem;
+  }
+
+  .hero-card {
+    grid-template-columns: 1fr;
+  }
+
+  .fact-list div {
+    flex-direction: column;
+    gap: 0.15rem;
+  }
+
+  .fact-list dd {
+    text-align: left;
+  }
+
+  .hero-actions .btn,
+  .cv-actions .btn {
+    flex: 1;
+    padding-inline: 1rem;
+  }
+
+  .project-grid {
+    gap: 1.75rem;
+  }
+
+  .poster-frame {
+    min-height: 240px;
+  }
+
+  .card-body {
+    padding: 1.6rem 1.25rem 1.25rem;
+  }
+
+  .project-tools,
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .exp-head {
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+}
+
+/* ---------- Yazdırma: özgeçmiş kâğıda sade çıksın ---------- */
+@media print {
+  .site-header,
+  .site-footer,
+  .cv-actions,
+  .skip-link {
+    display: none;
+  }
+
+  body {
+    background: #fff;
+    color: #000;
+  }
+
+  main > * {
+    animation: none;
+  }
+}
