@@ -33,7 +33,9 @@
   --transition: 180ms ease;
 }
 
-/* Açık tema: aynı değişkenlerin açık değerleri */
+/* Açık tema: aynı değişkenlerin açık değerleri
+   (html.light: sayfa açılırken erken uygulanır, body.light: main.js) */
+html.light body,
 body.light {
   --bg: #f5f4ef;
   --surface: #ffffff;
@@ -1013,31 +1015,379 @@ a {
   color: var(--muted);
 }
 
-/* ---------- 7) Animasyon ---------- */
+/* ---------- 7) Hareket sistemi ----------
+   Tüm animasyonlar saf CSS + hafif JS (js/main.js) ile yapılır.
+   Ortak yavaşlama eğrileri: */
+:root {
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);     /* hızlı başlar, yumuşak durur */
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast: 200ms;
+  --dur-base: 450ms;
+  --dur-slow: 800ms;
+  --stagger: 70ms;
+  --spot-border: var(--accent);
+  --spot-surface: color-mix(in srgb, var(--accent) 6%, transparent);
+}
+
+html.light body,
+body.light {
+  --spot-surface: color-mix(in srgb, var(--accent) 4%, transparent);
+}
+
+/* ===== 7.1 Sayfalar arası geçiş (View Transitions API) ===== */
+@view-transition {
+  navigation: auto;
+}
+
+.site-header {
+  view-transition-name: site-header;
+}
+
+::view-transition-old(root) {
+  animation: pageOut 160ms ease-in both;
+}
+
+::view-transition-new(root) {
+  animation: pageIn var(--dur-base) var(--ease-out) both;
+}
+
+@keyframes pageOut {
+  to {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes pageIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+/* Aktif menü çizgisi sayfalar arasında yeni başlığın altına kayar */
+.nav-indicator {
+  display: none;
+}
+
+::view-transition-group(nav-indicator) {
+  animation-duration: 500ms;
+  animation-timing-function: var(--ease-out);
+}
+
+/* Destek olmayan tarayıcılar için: JS çıkarken body'ye bu sınıfı ekler */
+body.page-leaving main,
+body.page-leaving .site-footer {
+  opacity: 0;
+  transform: translateY(-6px);
+  transition: opacity 160ms ease-in, transform 160ms ease-in;
+}
+
+/* ===== 7.2 Açılış: ilk ekrandaki öğeler kademeli gelir ===== */
 @keyframes fadeUp {
   from {
     opacity: 0;
-    transform: translateY(14px);
+    transform: translateY(18px);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: none;
   }
 }
 
-main > * {
-  animation: fadeUp 500ms ease both;
+@keyframes imageSettle {
+  from {
+    opacity: 0;
+    transform: scale(1.04);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
-main > *:nth-child(2) {
-  animation-delay: 80ms;
+.hero-text > *,
+.hero-card .fact-list,
+.page-head > div > *,
+.page-head > .cv-actions,
+.page-head > .result-count {
+  animation: fadeUp var(--dur-slow) var(--ease-out) both;
 }
 
-main > *:nth-child(3) {
-  animation-delay: 160ms;
+.hero-text > :nth-child(2),
+.page-head > div > :nth-child(2) { animation-delay: calc(var(--stagger) * 1.5); }
+.hero-text > :nth-child(3),
+.page-head > .cv-actions,
+.page-head > .result-count { animation-delay: calc(var(--stagger) * 3); }
+.hero-text > :nth-child(4) { animation-delay: calc(var(--stagger) * 4.5); }
+.hero-card .fact-list { animation-delay: calc(var(--stagger) * 6); }
+
+.hero-card img {
+  animation: imageSettle 1100ms var(--ease-out) both;
+  animation-delay: calc(var(--stagger) * 3);
 }
 
-/* Hareket azaltma tercihine saygı */
+/* ===== 7.3 Kaydırınca: çizgi çizilir, ardından içerik süzülür ===== */
+/* JS, ekrana girmemiş öğelere .reveal ekler; görünür olunca .visible */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity var(--dur-slow) var(--ease-out),
+    transform var(--dur-slow) var(--ease-out);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Kenar çizgisi olan öğeler: gerçek kenarlık gizlenir, yerine soldan sağa
+   uzayan 1px'lik çizgi (::before) çizilir */
+.line-reveal {
+  position: relative;
+  border-top-color: transparent !important;
+}
+
+.line-reveal::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--line);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 900ms var(--ease-in-out);
+  pointer-events: none;
+}
+
+.line-reveal.line-drawn::before {
+  transform: scaleX(1);
+}
+
+/* Tema değişince çizgi rengi de senkron değişsin */
+.line-reveal::before {
+  transition-property: transform, background-color;
+}
+
+/* ===== 7.4 Spotlight: imleci takip eden ışık (kart ve çalışma alanları) ===== */
+.spotlight {
+  position: relative;
+  isolation: isolate;
+}
+
+/* Kenar hattı: yalnızca 1px'lik çerçeve aydınlanır (mask ile ortası boş) */
+.project-card.spotlight::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: 3;
+  border-radius: inherit;
+  padding: 1px;
+  background: radial-gradient(
+    280px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    var(--spot-border),
+    transparent 70%
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  opacity: 0;
+  transition: opacity var(--dur-base) var(--ease-out);
+  pointer-events: none;
+}
+
+/* Yüzeyde çok hafif yansıma */
+.spotlight::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+  background: radial-gradient(
+    420px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    var(--spot-surface),
+    transparent 65%
+  );
+  opacity: 0;
+  transition: opacity var(--dur-base) var(--ease-out);
+  pointer-events: none;
+}
+
+/* Çalışma alanı maddelerinde sadece üst çizgi aydınlanır */
+.area-list li.spotlight .spot-line {
+  position: absolute;
+  top: -1px;
+  left: 0;
+  right: 0;
+  height: 1px;
+  z-index: 3;
+  background: radial-gradient(
+    200px circle at var(--mouse-x, 50%) 0,
+    var(--spot-border),
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity var(--dur-base) var(--ease-out);
+  pointer-events: none;
+}
+
+.spotlight.is-lit::before,
+.spotlight.is-lit::after,
+.spotlight.is-lit .spot-line {
+  opacity: 1;
+}
+
+/* ===== 7.5 Proje kartı: katmanlı hover ===== */
+.project-card {
+  overflow: visible; /* kenar ışığı taşabilsin */
+  transition: transform var(--dur-base) var(--ease-out),
+    border-color var(--dur-base) var(--ease-out),
+    opacity var(--dur-slow) var(--ease-out);
+}
+
+.card-poster {
+  border-radius: calc(var(--radius) - 1px) calc(var(--radius) - 1px) 0 0;
+  overflow: hidden;
+}
+
+.poster-frame {
+  transition: transform var(--dur-slow) var(--ease-out);
+}
+
+.project-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--line);
+}
+
+.project-card:hover .poster-frame {
+  transform: scale(1.015);
+}
+
+.card-link .arrow {
+  display: inline-block;
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+.project-card:hover .card-link .arrow {
+  transform: translate(3px, 0);
+}
+
+.project-card:hover .card-link .arrow-diag {
+  transform: translate(3px, -3px);
+}
+
+/* ===== 7.6 Menü: hover çizgisi + kayan aktif çizgi + cam başlık ===== */
+@media (min-width: 768px) {
+  .main-nav a {
+    position: relative;
+    border-bottom-color: transparent !important;
+  }
+
+  /* Diğer bağlantılarda hover çizgisi soldan sağa uzar */
+  .main-nav a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -2px;
+    height: 2px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--dur-base) var(--ease-out);
+  }
+
+  .main-nav a:not([aria-current="page"]):hover::after {
+    transform: scaleX(1);
+  }
+
+  /* Aktif sayfanın çizgisi ayrı bir öğe: sayfa geçişinde kayarak gider */
+  .nav-indicator {
+    display: block;
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -2px;
+    height: 2px;
+    background: var(--accent);
+    view-transition-name: nav-indicator;
+  }
+}
+
+.site-header {
+  transition: background-color var(--dur-base) var(--ease-out),
+    border-color var(--dur-base) var(--ease-out),
+    backdrop-filter var(--dur-base) var(--ease-out);
+}
+
+.site-header.scrolled {
+  background: color-mix(in srgb, var(--bg) 72%, transparent);
+  -webkit-backdrop-filter: blur(12px) saturate(140%);
+  backdrop-filter: blur(12px) saturate(140%);
+}
+
+/* ===== 7.8 Proje filtresi ===== */
+.project-card.is-hidden {
+  display: none;
+}
+
+/* View Transitions yoksa: kart önce solar/küçülür, sonra gizlenir */
+.project-card.is-leaving {
+  opacity: 0;
+  transform: scale(0.97);
+  transition: opacity 220ms ease-in, transform 220ms ease-in;
+}
+
+.project-card.is-entering {
+  animation: cardIn var(--dur-base) var(--ease-out) both;
+}
+
+@keyframes cardIn {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+}
+
+::view-transition-group(*.filter-card) {
+  animation-duration: 550ms;
+  animation-timing-function: var(--ease-out);
+}
+
+/* ===== 7.9 Tema değişimi ===== */
+/* Dairesel dalga sırasında varsayılan solma animasyonunu kapat */
+html.theme-switching::view-transition-old(root),
+html.theme-switching::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+html.theme-switching .site-header,
+html.theme-switching .nav-indicator {
+  view-transition-name: none;
+}
+
+/* Destek yoksa: tüm renkler aynı anda, aynı sürede değişsin */
+html.theme-fading *,
+html.theme-fading *::before,
+html.theme-fading *::after {
+  transition: background-color 400ms var(--ease-in-out),
+    color 400ms var(--ease-in-out), border-color 400ms var(--ease-in-out) !important;
+}
+
+/* Sayfa açılırken açık tema parlaması olmasın: js/tema.js html'e .light ekler */
+html {
+  background: #0b100f;
+}
+
+html.light {
+  background: #f5f4ef;
+}
+
+/* Hareket azaltma tercihine saygı: tüm hareketler kapanır */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -1045,6 +1395,21 @@ main > *:nth-child(3) {
     animation: none !important;
     transition: none !important;
     scroll-behavior: auto !important;
+  }
+
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+
+  .line-reveal::before {
+    transform: scaleX(1);
   }
 }
 
@@ -1209,7 +1574,27 @@ main > *:nth-child(3) {
     color: #000;
   }
 
-  main > * {
-    animation: none;
+  /* Henüz kaydırılmamış bölümler kâğıtta boş çıkmasın */
+  .reveal,
+  .hero-text > *,
+  .hero-card img,
+  .hero-card .fact-list,
+  .page-head > *,
+  .page-head > div > * {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .line-reveal::before {
+    transform: scaleX(1) !important;
+    transition: none !important;
+  }
+
+  .spotlight::before,
+  .spotlight::after,
+  .spot-line {
+    display: none !important;
   }
 }
