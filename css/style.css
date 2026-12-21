@@ -233,3 +233,140 @@ a {
   border-top: 1px solid var(--line);
   padding-block: clamp(4rem, 8vw, 7.5rem);
 }
+
+/* ---------- 2) Üst menü (Flexbox) ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+  transition: background-color var(--transition);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  min-height: var(--header-height);
+}
+
+.logo {
+  margin-right: auto;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1.3rem;
+  letter-spacing: -0.03em;
+  text-decoration: none;
+}
+
+.main-nav ul {
+  display: flex;
+  gap: 1.9rem;
+}
+
+.main-nav a {
+  display: block;
+  padding-block: 0.35rem;
+  border-bottom: 2px solid transparent;
+  color: var(--muted);
+  font-size: 1.0625rem;
+  text-decoration: none;
+  transition: color var(--transition), border-color var(--transition);
+}
+
+.main-nav a:hover {
+  color: var(--text);
+}
+
+/* Bulunulan sayfa: beyaz yazı + yeşil alt çizgi */
+.main-nav a[aria-current="page"] {
+  color: var(--text);
+  font-family: var(--font-heading);
+  font-weight: 600;
+  border-bottom-color: var(--accent);
+}
+
+.theme-toggle {
+  min-height: 2.9rem;
+  padding: 0 1rem;
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: border-color var(--transition);
+}
+
+.theme-toggle:hover {
+  border-color: var(--text);
+}
+
+/* Hamburger düğmesi: masaüstünde gizli, telefonda görünür */
+.menu-toggle {
+  display: none;
+  width: 2.9rem;
+  height: 2.9rem;
+  padding: 0;
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  cursor: pointer;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+
+.menu-toggle span {
+  display: block;
+  width: 20px;
+  height: 2px;
+  background: var(--text);
+  transition: transform var(--transition), opacity var(--transition);
+}
+
+/* Menü açıkken üç çizgi X'e dönüşür */
+.menu-toggle[aria-expanded="true"] span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.menu-toggle[aria-expanded="true"] span:nth-child(2) {
+  opacity: 0;
+}
+
+.menu-toggle[aria-expanded="true"] span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* ---------- Alt bilgi ---------- */
+.site-footer {
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 2.25rem;
+}
+
+.footer-links {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.footer-links a {
+  text-decoration: none;
+  transition: color var(--transition);
+}
+
+.footer-links a:hover {
+  color: var(--accent);
+}
