@@ -4,69 +4,191 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Mustafa Yıldırım - Bilgisayar Mühendisliği öğrencisi kişisel portfolyo sitesi">
-  <title>Mustafa Yıldırım | Ana Sayfa</title>
+  <title>Mustafa Yıldırım | Bilgisayar Mühendisliği Öğrencisi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Schibsted+Grotesk:wght@500;600;700&display=swap">
   <link rel="stylesheet" href="css/style.css">
   <script src="js/main.js" defer></script>
 </head>
 <body>
+  <a class="skip-link" href="#icerik">İçeriğe geç</a>
   <header class="site-header">
-    <a href="index.html" class="logo">Mustafa<span>.dev</span></a>
-    <button class="menu-toggle" id="menuToggle" aria-label="Menüyü aç/kapat" aria-expanded="false" aria-controls="mainNav">
-      <span></span><span></span><span></span>
-    </button>
-    <nav class="main-nav" id="mainNav" aria-label="Ana menü">
-      <ul>
-        <li><a href="index.html" aria-current="page">Ana Sayfa</a></li>
-        <li><a href="projeler.html">Projeler</a></li>
-        <li><a href="ozgecmis.html">Özgeçmiş</a></li>
-        <li><a href="iletisim.html">İletişim</a></li>
-      </ul>
-    </nav>
-    <button class="theme-toggle" id="themeToggle" aria-label="Karanlık modu aç/kapat">🌙</button>
+    <div class="container header-inner">
+      <a href="index.html" class="logo">Mustafa Yıldırım</a>
+      <nav class="main-nav" id="mainNav" aria-label="Ana menü">
+        <ul>
+          <li><a href="index.html" aria-current="page">Ana Sayfa</a></li>
+          <li><a href="ozgecmis.html">Özgeçmiş</a></li>
+          <li><a href="projeler.html">Projeler</a></li>
+          <li><a href="iletisim.html">İletişim</a></li>
+        </ul>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Temayı değiştir">Açık tema</button>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Menüyü aç/kapat" aria-expanded="false" aria-controls="mainNav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
   </header>
 
-  <main>
-    <section class="hero" aria-labelledby="hero-title">
-      <img src="img/profil.jpg" alt="Mustafa Yıldırım'ın vesikalık fotoğrafı" class="hero-photo" width="160" height="200">
+  <main id="icerik">
+    <section class="container hero" aria-labelledby="hero-title">
       <div class="hero-text">
-        <p class="hero-greeting">Merhaba, ben</p>
-        <h1 id="hero-title">Mustafa Yıldırım</h1>
-        <p class="hero-role">Bilgisayar Mühendisliği Öğrencisi</p>
+        <h1 id="hero-title" class="display">Mustafa Yıldırım</h1>
+        <p class="hero-role">Recep Tayyip Erdoğan Üniversitesi Bilgisayar Mühendisliği Öğrencisi</p>
         <p class="hero-summary">
-          Recep Tayyip Erdoğan Üniversitesi'nde Bilgisayar Mühendisliği okuyorum.
-          Algoritmalar, veri yapıları ve mobil uygulama geliştirme ile ilgileniyorum.
+          Algoritmalar, veri yapıları ve nesne yönelimli yazılım mimarisi üzerine çalışıyorum.
+          TÜBİTAK 2209-B sanayi araştırması, Macellan stajı ve üniversite projeleri kapsamında
+          gerçek saha problemlerine masaüstü, mobil ve web çözümleri geliştiriyorum.
         </p>
         <div class="hero-actions">
-          <a href="projeler.html" class="btn btn-primary">Projelerimi Gör</a>
-          <a href="iletisim.html" class="btn btn-outline">İletişime Geç</a>
+          <a href="projeler.html" class="btn btn-primary">Projeleri incele</a>
+          <a href="ozgecmis.html" class="btn btn-outline">Özgeçmişi oku</a>
         </div>
+      </div>
+
+      <aside class="hero-card" aria-label="Kısa bilgiler">
+        <img src="img/profil.jpg" alt="Mustafa Yıldırım'ın vesikalık fotoğrafı" width="190" height="233">
+        <dl class="fact-list">
+          <div>
+            <dt>Bölüm</dt>
+            <dd>RTEÜ Bilgisayar Mühendisliği</dd>
+          </div>
+          <div>
+            <dt>Deneyim Odağı</dt>
+            <dd>TÜBİTAK 2209-B, Macellan Stajı</dd>
+          </div>
+          <div>
+            <dt>Konum</dt>
+            <dd>Rize, Türkiye</dd>
+          </div>
+        </dl>
+      </aside>
+    </section>
+
+    <section class="band" aria-labelledby="areas-title">
+      <div class="container split">
+        <div>
+          <h2 id="areas-title">Çalışma Alanları</h2>
+          <p class="section-intro">Akademik eğitim, sanayi projesi ve topluluk çalışmalarında odaklandığım mühendislik başlıkları.</p>
+        </div>
+        <ul class="area-list">
+          <li>
+            <h3>Algoritma ve Nesne Yönelimli Yazılım</h3>
+            <p>Java, Python ve C/C++ dilleriyle veri yapılarını doğru yerde kullanan, bakımı kolay masaüstü ve komut satırı uygulamaları tasarlıyorum.</p>
+          </li>
+          <li>
+            <h3>Araştırma, Test ve Raporlama</h3>
+            <p>TÜBİTAK 2209-B kapsamında saha problemine çözüm geliştirme, doğrulama testleri ve teknik raporlama süreçlerinde yer aldım.</p>
+          </li>
+          <li>
+            <h3>Web ve Mobil Geliştirme</h3>
+            <p>HTML, CSS, JavaScript, TypeScript ve React Native ile kullanıcı odaklı web ve mobil arayüzler geliştiriyorum.</p>
+          </li>
+          <li>
+            <h3>Topluluk ve Ekip Çalışması</h3>
+            <p>Yapay Zekâ ve Siber Güvenlik Topluluğu'nda seminerler düzenleyip proje ekiplerinin planlamasına katkı sağladım.</p>
+          </li>
+        </ul>
       </div>
     </section>
 
-    <section class="about" aria-labelledby="about-title">
-      <h2 id="about-title">Hakkımda</h2>
-      <p>
-        Algoritmalar, veri yapıları ve bilgisayar mimarisi konularında temel bilgiye sahibim.
-        Üniversite projeleri ve TÜBİTAK 2209-B kapsamındaki sanayi odaklı bir proje ile
-        yazılım geliştirme deneyimi kazandım. Öğrenmeye açık, sorumluluk almayı seven
-        ve takım çalışmasına aktif katkı sunan biriyim.
-      </p>
-    </section>
-
-    <section class="featured" aria-labelledby="featured-title">
-      <h2 id="featured-title">Öne Çıkan Projeler</h2>
-      <!-- Kartlar JavaScript ile data/projects.json dosyasından oluşturulacak -->
-      <div class="project-grid" id="featuredProjects"></div>
-      <a href="projeler.html" class="btn btn-outline">Tüm Projeler</a>
+    <section class="band" aria-labelledby="featured-title">
+      <div class="container">
+        <div class="section-head-row">
+          <div>
+            <h2 id="featured-title">Seçilmiş Projeler</h2>
+            <p class="section-intro">Üniversite, araştırma ve bireysel geliştirme çalışmalarından örnekler.</p>
+          </div>
+          <a href="projeler.html" class="text-link">Tüm projeleri gör (6)</a>
+        </div>
+        <!-- Yarın bu kartlar data/projects.json dosyasından JavaScript ile oluşturulacak -->
+        <div class="project-grid" id="featuredProjects">
+        <article class="project-card" data-category="java">
+          <div class="card-poster" aria-hidden="true">
+            <div class="poster-frame">
+              <p class="poster-meta"><span>01 / Java masaüstü uygulaması</span><span>2025</span></p>
+              <p class="poster-title">Ortak Harcama ve Bakiye Hesaplama</p>
+              <p class="poster-foot">Nesne yönelimli mimari, katılımcı mahsuplaşma mantığı</p>
+            </div>
+          </div>
+          <div class="card-body">
+            <p class="card-meta"><span class="card-category">Java</span><span>2025</span></p>
+            <h3>Arayüz Tabanlı Ortak Harcama Paylaşım Uygulaması</h3>
+            <p>Ortak giderlerin kaydedilmesini ve katılımcılar arasındaki bireysel borç-alacak bakiyelerinin otomatik hesaplanmasını sağlayan masaüstü Java uygulaması.</p>
+            <ul class="tag-list" aria-label="Kullanılan teknolojiler"><li class="tag">Java</li><li class="tag">Nesne Yönelimli Tasarım</li><li class="tag">Masaüstü Arayüzü</li></ul>
+            <div class="card-footer">
+              <button class="fav-btn" type="button" aria-pressed="false"><span aria-hidden="true">☆</span> Favorilere ekle</button>
+            </div>
+          </div>
+        </article>
+        <article class="project-card" data-category="arastirma">
+          <div class="card-poster" aria-hidden="true">
+            <div class="poster-frame">
+              <p class="poster-meta"><span>02 / TÜBİTAK 2209-B araştırması</span><span>2025</span></p>
+              <p class="poster-title">Sanayiye Yönelik Saha Çözümü ve Test</p>
+              <p class="poster-foot">Python, veri analizi, doğrulama testleri ve raporlama</p>
+            </div>
+          </div>
+          <div class="card-body">
+            <p class="card-meta"><span class="card-category">Araştırma</span><span>2025</span></p>
+            <h3>TÜBİTAK 2209-B Sanayiye Yönelik Araştırma Projesi</h3>
+            <p>Üniversite-sanayi iş birliği kapsamında gerçek bir saha problemine yönelik çözüm geliştirme, doğrulama testleri ve teknik raporlama çalışması.</p>
+            <ul class="tag-list" aria-label="Kullanılan teknolojiler"><li class="tag">Python</li><li class="tag">Veri Analizi</li><li class="tag">Test ve Doğrulama</li></ul>
+            <div class="card-footer">
+              <button class="fav-btn" type="button" aria-pressed="false"><span aria-hidden="true">☆</span> Favorilere ekle</button>
+            </div>
+          </div>
+        </article>
+        <article class="project-card" data-category="web-mobil">
+          <div class="card-poster" aria-hidden="true">
+            <div class="poster-frame">
+              <p class="poster-meta"><span>03 / TypeScript web uygulaması</span><span>2025</span></p>
+              <p class="poster-title">Sınavlara Ortak Çalışma Platformu</p>
+              <p class="poster-foot">Paylaşımlı notlar, birlikte çalışma akışı</p>
+            </div>
+          </div>
+          <div class="card-body">
+            <p class="card-meta"><span class="card-category">Web ve Mobil</span><span>2025</span></p>
+            <h3>kampus-not</h3>
+            <p>Öğrencilerin sınavlara birlikte ve daha düzenli çalışabilmesi için notları ve çalışma kaynaklarını tek yerde toplayan uygulama.</p>
+            <ul class="tag-list" aria-label="Kullanılan teknolojiler"><li class="tag">TypeScript</li><li class="tag">Web Uygulaması</li><li class="tag">Ekip Çalışması</li></ul>
+            <div class="card-footer">
+              <button class="fav-btn" type="button" aria-pressed="false"><span aria-hidden="true">☆</span> Favorilere ekle</button>
+            </div>
+          </div>
+        </article>
+        <article class="project-card" data-category="web-mobil">
+          <div class="card-poster" aria-hidden="true">
+            <div class="poster-frame">
+              <p class="poster-meta"><span>04 / TypeScript örnek uygulama</span><span>2025</span></p>
+              <p class="poster-title">Örnek Bankacılık Uygulaması</p>
+              <p class="poster-foot">Hesap işlemleri, para transferi akışları</p>
+            </div>
+          </div>
+          <div class="card-body">
+            <p class="card-meta"><span class="card-category">Web ve Mobil</span><span>2025</span></p>
+            <h3>pay_ment</h3>
+            <p>Bankacılık işlemlerinin temel akışlarını öğrenmek ve kendimi geliştirmek için yazdığım örnek banka uygulaması.</p>
+            <ul class="tag-list" aria-label="Kullanılan teknolojiler"><li class="tag">TypeScript</li><li class="tag">Uygulama Mimarisi</li></ul>
+            <div class="card-footer">
+              <button class="fav-btn" type="button" aria-pressed="false"><span aria-hidden="true">☆</span> Favorilere ekle</button>
+            </div>
+          </div>
+        </article>
+        </div>
+      </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <p>&copy; 2026 Mustafa Yıldırım</p>
-    <ul class="footer-links">
-      <li><a href="mailto:mustafayldrrn@gmail.com">E-posta</a></li>
-      <li><a href="https://github.com/mustafayldrnn" target="_blank" rel="noopener">GitHub</a></li>
-    </ul>
+    <div class="container footer-inner">
+      <p>&copy; 2026 Mustafa Yıldırım · CEN303 Web Mobil Programlama</p>
+      <ul class="footer-links">
+        <li><a href="mailto:mustafayldrrn@gmail.com">E-posta</a></li>
+        <li><a href="https://github.com/mustafayldrnn" target="_blank" rel="noopener">GitHub</a></li>
+      </ul>
+    </div>
   </footer>
 </body>
 </html>
