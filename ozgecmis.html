@@ -4,58 +4,142 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Mustafa Yıldırım eğitim, deneyim ve yetenekleri">
-  <title>Mustafa Yıldırım | Özgeçmiş</title>
+  <title>Özgeçmiş | Mustafa Yıldırım</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Schibsted+Grotesk:wght@500;600;700&display=swap">
   <link rel="stylesheet" href="css/style.css">
   <script src="js/main.js" defer></script>
 </head>
 <body>
+  <a class="skip-link" href="#icerik">İçeriğe geç</a>
   <header class="site-header">
-    <a href="index.html" class="logo">Mustafa<span>.dev</span></a>
-    <button class="menu-toggle" id="menuToggle" aria-label="Menüyü aç/kapat" aria-expanded="false" aria-controls="mainNav">
-      <span></span><span></span><span></span>
-    </button>
-    <nav class="main-nav" id="mainNav" aria-label="Ana menü">
-      <ul>
-        <li><a href="index.html">Ana Sayfa</a></li>
-        <li><a href="projeler.html">Projeler</a></li>
-        <li><a href="ozgecmis.html" aria-current="page">Özgeçmiş</a></li>
-        <li><a href="iletisim.html">İletişim</a></li>
-      </ul>
-    </nav>
-    <button class="theme-toggle" id="themeToggle" aria-label="Karanlık modu aç/kapat">🌙</button>
+    <div class="container header-inner">
+      <a href="index.html" class="logo">Mustafa Yıldırım</a>
+      <nav class="main-nav" id="mainNav" aria-label="Ana menü">
+        <ul>
+          <li><a href="index.html">Ana Sayfa</a></li>
+          <li><a href="ozgecmis.html" aria-current="page">Özgeçmiş</a></li>
+          <li><a href="projeler.html">Projeler</a></li>
+          <li><a href="iletisim.html">İletişim</a></li>
+        </ul>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Temayı değiştir">Açık tema</button>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Menüyü aç/kapat" aria-expanded="false" aria-controls="mainNav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
   </header>
 
-  <main>
-    <section class="page-intro" aria-labelledby="cv-title">
-      <h1 id="cv-title">Özgeçmiş</h1>
-      <p>Eğitim bilgilerim, deneyimlerim ve yeteneklerim.</p>
-    </section>
+  <main id="icerik">
+    <div class="container page-head">
+      <div>
+        <h1 class="display">Mustafa Yıldırım</h1>
+        <p class="page-sub">Bilgisayar Mühendisliği Öğrencisi, Recep Tayyip Erdoğan Üniversitesi</p>
+      </div>
+      <div class="cv-actions">
+        <button class="btn btn-outline" id="printCv" type="button">Özgeçmişi yazdır</button>
+        <a href="iletisim.html" class="btn btn-primary">İletişime geç</a>
+      </div>
+    </div>
 
-    <section class="timeline-section" aria-labelledby="education-title">
-      <h2 id="education-title">Eğitim</h2>
-      <ol class="timeline">
-        <li>
-          <article class="timeline-item">
-            <h3>Recep Tayyip Erdoğan Üniversitesi</h3>
-            <p class="meta">Bilgisayar Mühendisliği · 2022 - Devam ediyor</p>
-          </article>
-        </li>
-        <li>
-          <article class="timeline-item">
-            <h3>Ulubatlı Hasan Anadolu Lisesi</h3>
-            <p class="meta">2018 - 2022</p>
-          </article>
-        </li>
-      </ol>
-    </section>
+    <div class="container cv-layout">
+      <aside class="cv-side" aria-label="İletişim, eğitim ve yetenekler">
+        <img src="img/profil.jpg" alt="Mustafa Yıldırım'ın vesikalık fotoğrafı" class="cv-photo" width="115" height="140">
+        <dl class="contact-list">
+          <dt>E-posta</dt>
+          <dd><a href="mailto:mustafayldrrn@gmail.com">mustafayldrrn@gmail.com</a></dd>
+          <dt>Telefon</dt>
+          <dd><a href="tel:+905447105608">+90 544 710 56 08</a></dd>
+          <dt>GitHub</dt>
+          <dd><a href="https://github.com/mustafayldrnn" target="_blank" rel="noopener">github.com/mustafayldrnn</a></dd>
+          <dt>Konum</dt>
+          <dd>Rize, Türkiye</dd>
+        </dl>
 
-    <section class="timeline-section" aria-labelledby="experience-title">
-      <h2 id="experience-title">Deneyim</h2>
-      <ol class="timeline">
-        <li>
-          <article class="timeline-item">
-            <h3>Topluluk Başkan Yardımcısı</h3>
-            <p class="meta">Yapay Zekâ ve Siber Güvenlik Topluluğu · Rize</p>
+        <section class="side-block" aria-labelledby="education-title">
+          <h2 id="education-title">Eğitim</h2>
+          <ol class="edu-list">
+            <li>
+              <span class="edu-years">2022 - Günümüz</span>
+              <span class="edu-school">Recep Tayyip Erdoğan Üniversitesi</span>
+              <span class="edu-program">Bilgisayar Mühendisliği Lisans Programı</span>
+            </li>
+            <li>
+              <span class="edu-years">2018 - 2022</span>
+              <span class="edu-school">Ulubatlı Hasan Anadolu Lisesi</span>
+            </li>
+          </ol>
+        </section>
+
+        <section class="side-block" aria-labelledby="skills-title">
+          <h2 id="skills-title">Yetenekler</h2>
+          <ul class="plain-list">
+            <li class="tag">Algoritmalar ve Veri Yapıları</li>
+            <li class="tag">Java</li>
+            <li class="tag">Python</li>
+            <li class="tag">C / C++</li>
+            <li class="tag">TypeScript</li>
+            <li class="tag">React Native</li>
+            <li class="tag">HTML, CSS, JavaScript</li>
+            <li class="tag">Git</li>
+          </ul>
+        </section>
+
+        <section class="side-block" aria-labelledby="languages-title">
+          <h2 id="languages-title">Diller</h2>
+          <ul class="lang-list">
+            <li>Türkçe <span>Ana dil</span></li>
+            <li>İngilizce <span>B1+</span></li>
+          </ul>
+        </section>
+      </aside>
+
+      <div class="cv-main">
+        <section aria-labelledby="about-title">
+          <h2 id="about-title">Hakkımda</h2>
+          <p>
+            Algoritmalar, veri yapıları ve bilgisayar mimarisi konularında temel mühendislik birikimine sahip
+            Bilgisayar Mühendisliği öğrencisiyim. Üniversite yazılım projeleri, TÜBİTAK 2209-B sanayi odaklı
+            araştırma programı, Macellan stajı ve öğrenci topluluğu yöneticiliği aracılığıyla ekip içi geliştirme
+            ve sorumluluk alma pratiği kazandım. Gerçek problemlere sade, test edilebilir ve sürdürülebilir
+            yazılım çözümleri üretmeye odaklanıyorum.
+          </p>
+        </section>
+
+        <section aria-labelledby="experience-title">
+          <h2 id="experience-title">Deneyim ve Araştırma</h2>
+
+          <article class="exp-item">
+            <div class="exp-head">
+              <h3>Yazılım Geliştirme Stajyeri</h3>
+              <span class="exp-type">Staj Deneyimi</span>
+            </div>
+            <p class="exp-org">Macellan</p>
+            <ul>
+              <li>Gerçek ürün geliştirme iş akışları, sürüm kontrolü (Git) ve kod inceleme süreçlerinde ekip içi çalışma pratiği.</li>
+            </ul>
+          </article>
+
+          <article class="exp-item">
+            <div class="exp-head">
+              <h3>Proje Araştırmacısı</h3>
+              <span class="exp-type">Araştırma</span>
+            </div>
+            <p class="exp-org">TÜBİTAK 2209-B Sanayiye Yönelik Öğrenci Projesi</p>
+            <ul>
+              <li>Gerçek bir probleme yönelik çözüm geliştirme ve uygulama süreçlerinde yer aldım.</li>
+              <li>Proje çıktılarının test, raporlama ve sunum aşamalarında görev aldım.</li>
+              <li>Üniversite-sanayi iş birliği çerçevesinde takım çalışması deneyimi kazandım.</li>
+            </ul>
+          </article>
+
+          <article class="exp-item">
+            <div class="exp-head">
+              <h3>Topluluk Başkan Yardımcısı</h3>
+              <span class="exp-type">Topluluk</span>
+            </div>
+            <p class="exp-org">Yapay Zekâ ve Siber Güvenlik Topluluğu · Rize</p>
             <ul>
               <li>Yapay zekâ ve siber güvenlik alanlarında seminer ve eğitimler düzenledim.</li>
               <li>TÜBİTAK ve TEKNOFEST kapsamındaki proje çalışmalarında aktif rol aldım.</li>
@@ -63,56 +147,24 @@
               <li>Sosyal sorumluluk projelerinde ve farkındalık kampanyalarında yer aldım.</li>
             </ul>
           </article>
-        </li>
-        <li>
-          <article class="timeline-item">
-            <h3>Proje Araştırmacısı</h3>
-            <p class="meta">TÜBİTAK 2209-B Sanayiye Yönelik Öğrenci Projesi</p>
-            <ul>
-              <li>Gerçek bir probleme yönelik çözüm geliştirme ve uygulama süreçlerinde yer aldım.</li>
-              <li>Proje çıktılarının test, raporlama ve sunum aşamalarında görev aldım.</li>
-              <li>Üniversite-sanayi iş birliği çerçevesinde takım çalışması deneyimi kazandım.</li>
-            </ul>
-          </article>
-        </li>
-      </ol>
-    </section>
+        </section>
 
-    <div class="cv-columns">
-      <section class="skills" aria-labelledby="skills-title">
-        <h2 id="skills-title">Yetenekler</h2>
-        <ul class="skill-list">
-          <li>Algoritmalar ve Veri Yapıları</li>
-          <li>Python</li>
-          <li>Java</li>
-          <li>C / C++</li>
-          <li>React Native</li>
-          <li>Git</li>
-          <li>HTML, CSS, JavaScript</li>
-        </ul>
-      </section>
-
-      <section class="languages" aria-labelledby="languages-title">
-        <h2 id="languages-title">Diller</h2>
-        <ul>
-          <li>Türkçe <span class="meta">Ana dil</span></li>
-          <li>İngilizce <span class="meta">B1+</span></li>
-        </ul>
-      </section>
-
-      <section class="references" aria-labelledby="references-title">
-        <h2 id="references-title">Referanslar</h2>
-        <p>Referans bilgileri istek üzerine paylaşılır.</p>
-      </section>
+        <section aria-labelledby="references-title">
+          <h2 id="references-title">Referanslar</h2>
+          <p>Referans bilgileri istek üzerine paylaşılır.</p>
+        </section>
+      </div>
     </div>
   </main>
 
   <footer class="site-footer">
-    <p>&copy; 2026 Mustafa Yıldırım</p>
-    <ul class="footer-links">
-      <li><a href="mailto:mustafayldrrn@gmail.com">E-posta</a></li>
-      <li><a href="https://github.com/mustafayldrnn" target="_blank" rel="noopener">GitHub</a></li>
-    </ul>
+    <div class="container footer-inner">
+      <p>&copy; 2026 Mustafa Yıldırım · CEN303 Web Mobil Programlama</p>
+      <ul class="footer-links">
+        <li><a href="mailto:mustafayldrrn@gmail.com">E-posta</a></li>
+        <li><a href="https://github.com/mustafayldrnn" target="_blank" rel="noopener">GitHub</a></li>
+      </ul>
+    </div>
   </footer>
 </body>
 </html>
