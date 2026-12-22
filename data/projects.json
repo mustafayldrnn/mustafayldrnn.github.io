@@ -1,0 +1,109 @@
+[
+  {
+    "id": 1,
+    "baslik": "Arayüz Tabanlı Ortak Harcama Paylaşım Uygulaması",
+    "kategori": "java",
+    "kategoriAdi": "Java",
+    "yil": 2025,
+    "tur": "Java masaüstü uygulaması",
+    "kapakBaslik": "Ortak Harcama ve Bakiye Hesaplama",
+    "kapakAlt": "Nesne yönelimli mimari, katılımcı mahsuplaşma mantığı",
+    "aciklama": "Ortak giderlerin kaydedilmesini ve katılımcılar arasındaki bireysel borç-alacak bakiyelerinin otomatik hesaplanmasını sağlayan masaüstü Java uygulaması.",
+    "teknolojiler": [
+      "Java",
+      "Nesne Yönelimli Tasarım",
+      "Masaüstü Arayüzü"
+    ],
+    "oneCikan": true,
+    "githubUrl": null
+  },
+  {
+    "id": 2,
+    "baslik": "TÜBİTAK 2209-B Sanayiye Yönelik Araştırma Projesi",
+    "kategori": "arastirma",
+    "kategoriAdi": "Araştırma",
+    "yil": 2025,
+    "tur": "TÜBİTAK 2209-B araştırması",
+    "kapakBaslik": "Sanayiye Yönelik Saha Çözümü ve Test",
+    "kapakAlt": "Python, veri analizi, doğrulama testleri ve raporlama",
+    "aciklama": "Üniversite-sanayi iş birliği kapsamında gerçek bir saha problemine yönelik çözüm geliştirme, doğrulama testleri ve teknik raporlama çalışması.",
+    "teknolojiler": [
+      "Python",
+      "Veri Analizi",
+      "Test ve Doğrulama"
+    ],
+    "oneCikan": true,
+    "githubUrl": null
+  },
+  {
+    "id": 3,
+    "baslik": "kampus-not",
+    "kategori": "web-mobil",
+    "kategoriAdi": "Web ve Mobil",
+    "yil": 2025,
+    "tur": "TypeScript web uygulaması",
+    "kapakBaslik": "Sınavlara Ortak Çalışma Platformu",
+    "kapakAlt": "Paylaşımlı notlar, birlikte çalışma akışı",
+    "aciklama": "Öğrencilerin sınavlara birlikte ve daha düzenli çalışabilmesi için notları ve çalışma kaynaklarını tek yerde toplayan uygulama.",
+    "teknolojiler": [
+      "TypeScript",
+      "Web Uygulaması",
+      "Ekip Çalışması"
+    ],
+    "oneCikan": true,
+    "githubUrl": null
+  },
+  {
+    "id": 4,
+    "baslik": "pay_ment",
+    "kategori": "web-mobil",
+    "kategoriAdi": "Web ve Mobil",
+    "yil": 2025,
+    "tur": "TypeScript örnek uygulama",
+    "kapakBaslik": "Örnek Bankacılık Uygulaması",
+    "kapakAlt": "Hesap işlemleri, para transferi akışları",
+    "aciklama": "Bankacılık işlemlerinin temel akışlarını öğrenmek ve kendimi geliştirmek için yazdığım örnek banka uygulaması.",
+    "teknolojiler": [
+      "TypeScript",
+      "Uygulama Mimarisi"
+    ],
+    "oneCikan": true,
+    "githubUrl": null
+  },
+  {
+    "id": 5,
+    "baslik": "Konsol Tabanlı Çeviri Uygulaması",
+    "kategori": "java",
+    "kategoriAdi": "Java",
+    "yil": 2024,
+    "tur": "Java konsol uygulaması",
+    "kapakBaslik": "Komut Satırında Kelime Çevirisi",
+    "kapakAlt": "Konsol girdisi, sözlük veri yapısı",
+    "aciklama": "Kullanıcının girdiği kelimelerin İngilizce karşılıklarını komut satırında gösteren Java uygulaması.",
+    "teknolojiler": [
+      "Java",
+      "Konsol Uygulaması",
+      "Veri Yapıları"
+    ],
+    "oneCikan": false,
+    "githubUrl": null
+  },
+  {
+    "id": 6,
+    "baslik": "Topluluk Başkan Yardımcılığı",
+    "kategori": "topluluk",
+    "kategoriAdi": "Topluluk",
+    "yil": 2024,
+    "tur": "Öğrenci topluluğu",
+    "kapakBaslik": "Yapay Zekâ ve Siber Güvenlik Topluluğu",
+    "kapakAlt": "Seminerler, eğitimler ve proje koordinasyonu",
+    "aciklama": "Yapay zekâ ve siber güvenlik alanlarında seminer ve eğitimler düzenleyip TÜBİTAK ve TEKNOFEST proje çalışmalarında ekip koordinasyonuna katkı sağladım.",
+    "teknolojiler": [
+      "Etkinlik Yönetimi",
+      "TEKNOFEST",
+      "Ekip Çalışması"
+    ],
+    "oneCikan": false,
+    "githubUrl": null
+  }
+]
