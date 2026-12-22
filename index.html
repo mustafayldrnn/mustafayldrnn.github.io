@@ -8,9 +8,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Schibsted+Grotesk:wght@500;600;700&display=swap">
-  <script src="js/tema.js?v=4"></script>
-  <link rel="stylesheet" href="css/style.css?v=4">
-  <script src="js/main.js?v=4" defer></script>
+  <script src="js/tema.js?v=5"></script>
+  <link rel="stylesheet" href="css/style.css?v=5">
+  <script src="js/main.js?v=5" defer></script>
+  <script src="js/projeler.js?v=5" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#icerik">İçeriğe geç</a>
@@ -101,87 +102,11 @@
             <h2 id="featured-title">Seçilmiş Projeler</h2>
             <p class="section-intro">Üniversite, araştırma ve bireysel geliştirme çalışmalarından örnekler.</p>
           </div>
-          <a href="projeler.html" class="text-link">Tüm projeleri gör (6)</a>
+          <a href="projeler.html" class="text-link" id="allProjectsLink">Tüm projeleri gör</a>
         </div>
-        <!-- Yarın bu kartlar data/projects.json dosyasından JavaScript ile oluşturulacak -->
-        <div class="project-grid" id="featuredProjects">
-        <article class="project-card" data-category="java">
-          <div class="card-poster" aria-hidden="true">
-            <div class="poster-frame">
-              <p class="poster-meta"><span>01 / Java masaüstü uygulaması</span><span>2025</span></p>
-              <p class="poster-title">Ortak Harcama ve Bakiye Hesaplama</p>
-              <p class="poster-foot">Nesne yönelimli mimari, katılımcı mahsuplaşma mantığı</p>
-            </div>
-          </div>
-          <div class="card-body">
-            <p class="card-meta"><span class="card-category">Java</span><span>2025</span></p>
-            <h3>Arayüz Tabanlı Ortak Harcama Paylaşım Uygulaması</h3>
-            <p>Ortak giderlerin kaydedilmesini ve katılımcılar arasındaki bireysel borç-alacak bakiyelerinin otomatik hesaplanmasını sağlayan masaüstü Java uygulaması.</p>
-            <ul class="tag-list" aria-label="Kullanılan teknolojiler"><li class="tag">Java</li><li class="tag">Nesne Yönelimli Tasarım</li><li class="tag">Masaüstü Arayüzü</li></ul>
-            <div class="card-footer">
-              <button class="fav-btn" type="button" aria-pressed="false"><span aria-hidden="true">☆</span> Favorilere ekle</button>
-              <a class="card-link" href="projeler.html">Detaylar <span class="arrow" aria-hidden="true">→</span></a>
-            </div>
-          </div>
-        </article>
-        <article class="project-card" data-category="arastirma">
-          <div class="card-poster" aria-hidden="true">
-            <div class="poster-frame">
-              <p class="poster-meta"><span>02 / TÜBİTAK 2209-B araştırması</span><span>2025</span></p>
-              <p class="poster-title">Sanayiye Yönelik Saha Çözümü ve Test</p>
-              <p class="poster-foot">Python, veri analizi, doğrulama testleri ve raporlama</p>
-            </div>
-          </div>
-          <div class="card-body">
-            <p class="card-meta"><span class="card-category">Araştırma</span><span>2025</span></p>
-            <h3>TÜBİTAK 2209-B Sanayiye Yönelik Araştırma Projesi</h3>
-            <p>Üniversite-sanayi iş birliği kapsamında gerçek bir saha problemine yönelik çözüm geliştirme, doğrulama testleri ve teknik raporlama çalışması.</p>
-            <ul class="tag-list" aria-label="Kullanılan teknolojiler"><li class="tag">Python</li><li class="tag">Veri Analizi</li><li class="tag">Test ve Doğrulama</li></ul>
-            <div class="card-footer">
-              <button class="fav-btn" type="button" aria-pressed="false"><span aria-hidden="true">☆</span> Favorilere ekle</button>
-              <a class="card-link" href="projeler.html">Detaylar <span class="arrow" aria-hidden="true">→</span></a>
-            </div>
-          </div>
-        </article>
-        <article class="project-card" data-category="web-mobil">
-          <div class="card-poster" aria-hidden="true">
-            <div class="poster-frame">
-              <p class="poster-meta"><span>03 / TypeScript web uygulaması</span><span>2025</span></p>
-              <p class="poster-title">Sınavlara Ortak Çalışma Platformu</p>
-              <p class="poster-foot">Paylaşımlı notlar, birlikte çalışma akışı</p>
-            </div>
-          </div>
-          <div class="card-body">
-            <p class="card-meta"><span class="card-category">Web ve Mobil</span><span>2025</span></p>
-            <h3>kampus-not</h3>
-            <p>Öğrencilerin sınavlara birlikte ve daha düzenli çalışabilmesi için notları ve çalışma kaynaklarını tek yerde toplayan uygulama.</p>
-            <ul class="tag-list" aria-label="Kullanılan teknolojiler"><li class="tag">TypeScript</li><li class="tag">Web Uygulaması</li><li class="tag">Ekip Çalışması</li></ul>
-            <div class="card-footer">
-              <button class="fav-btn" type="button" aria-pressed="false"><span aria-hidden="true">☆</span> Favorilere ekle</button>
-              <a class="card-link" href="projeler.html">Detaylar <span class="arrow" aria-hidden="true">→</span></a>
-            </div>
-          </div>
-        </article>
-        <article class="project-card" data-category="web-mobil">
-          <div class="card-poster" aria-hidden="true">
-            <div class="poster-frame">
-              <p class="poster-meta"><span>04 / TypeScript örnek uygulama</span><span>2025</span></p>
-              <p class="poster-title">Örnek Bankacılık Uygulaması</p>
-              <p class="poster-foot">Hesap işlemleri, para transferi akışları</p>
-            </div>
-          </div>
-          <div class="card-body">
-            <p class="card-meta"><span class="card-category">Web ve Mobil</span><span>2025</span></p>
-            <h3>pay_ment</h3>
-            <p>Bankacılık işlemlerinin temel akışlarını öğrenmek ve kendimi geliştirmek için yazdığım örnek banka uygulaması.</p>
-            <ul class="tag-list" aria-label="Kullanılan teknolojiler"><li class="tag">TypeScript</li><li class="tag">Uygulama Mimarisi</li></ul>
-            <div class="card-footer">
-              <button class="fav-btn" type="button" aria-pressed="false"><span aria-hidden="true">☆</span> Favorilere ekle</button>
-              <a class="card-link" href="projeler.html">Detaylar <span class="arrow" aria-hidden="true">→</span></a>
-            </div>
-          </div>
-        </article>
-        </div>
+        <!-- Kartlar js/projeler.js ile data/projects.json dosyasından oluşturulur -->
+        <p class="status" id="featuredStatus" role="status" aria-live="polite">Projeler yükleniyor…</p>
+        <div class="project-grid" id="featuredProjects"></div>
       </div>
     </section>
   </main>

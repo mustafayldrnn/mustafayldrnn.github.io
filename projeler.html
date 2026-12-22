@@ -8,9 +8,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Schibsted+Grotesk:wght@500;600;700&display=swap">
-  <script src="js/tema.js?v=4"></script>
-  <link rel="stylesheet" href="css/style.css?v=4">
-  <script src="js/main.js?v=4" defer></script>
+  <script src="js/tema.js?v=5"></script>
+  <link rel="stylesheet" href="css/style.css?v=5">
+  <script src="js/main.js?v=5" defer></script>
+  <script src="js/projeler.js?v=5" defer></script>
+  <script src="js/github.js?v=5" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#icerik">İçeriğe geç</a>
@@ -38,7 +40,7 @@
         <h1 class="display">Projeler</h1>
         <p class="page-sub">Üniversite dersleri, TÜBİTAK 2209-B sanayi araştırması ve topluluk çalışmaları kapsamında geliştirdiğim yazılımlar.</p>
       </div>
-      <p class="result-count" id="projectStatus" aria-live="polite">6 / 6 proje gösteriliyor</p>
+      <p class="result-count" id="projectStatus" role="status" aria-live="polite">Projeler yükleniyor…</p>
     </div>
 
     <section class="container" aria-labelledby="list-title">
@@ -60,138 +62,20 @@
         <button class="btn btn-outline" id="favoritesToggle" type="button" aria-pressed="false">Favoriler (<span id="favCount">0</span>)</button>
       </div>
 
-      <!-- Filtre düğmeleri yarın JavaScript ile çalışır hale gelecek -->
+      <!-- "Tümü" dışındaki kategori düğmeleri JSON'daki verilerden JavaScript ile üretilir -->
       <div class="filter-buttons" id="filterButtons" role="group" aria-label="Kategori filtresi">
         <button class="chip active" type="button" data-filter="all" aria-pressed="true">Tümü</button>
-        <button class="chip" type="button" data-filter="java" aria-pressed="false">Java</button>
-        <button class="chip" type="button" data-filter="arastirma" aria-pressed="false">Araştırma</button>
-        <button class="chip" type="button" data-filter="topluluk" aria-pressed="false">Topluluk</button>
-        <button class="chip" type="button" data-filter="web-mobil" aria-pressed="false">Web ve Mobil</button>
       </div>
 
-      <div class="project-grid" id="projectList">
-        <article class="project-card" data-category="java">
-          <div class="card-poster" aria-hidden="true">
-            <div class="poster-frame">
-              <p class="poster-meta"><span>01 / Java masaüstü uygulaması</span><span>2025</span></p>
-              <p class="poster-title">Ortak Harcama ve Bakiye Hesaplama</p>
-              <p class="poster-foot">Nesne yönelimli mimari, katılımcı mahsuplaşma mantığı</p>
-            </div>
-          </div>
-          <div class="card-body">
-            <p class="card-meta"><span class="card-category">Java</span><span>2025</span></p>
-            <h3>Arayüz Tabanlı Ortak Harcama Paylaşım Uygulaması</h3>
-            <p>Ortak giderlerin kaydedilmesini ve katılımcılar arasındaki bireysel borç-alacak bakiyelerinin otomatik hesaplanmasını sağlayan masaüstü Java uygulaması.</p>
-            <ul class="tag-list" aria-label="Kullanılan teknolojiler"><li class="tag">Java</li><li class="tag">Nesne Yönelimli Tasarım</li><li class="tag">Masaüstü Arayüzü</li></ul>
-            <div class="card-footer">
-              <button class="fav-btn" type="button" aria-pressed="false"><span aria-hidden="true">☆</span> Favorilere ekle</button>
-              <a class="card-link" href="https://github.com/mustafayldrnn" target="_blank" rel="noopener">GitHub <span class="arrow arrow-diag" aria-hidden="true">↗</span></a>
-            </div>
-          </div>
-        </article>
-        <article class="project-card" data-category="arastirma">
-          <div class="card-poster" aria-hidden="true">
-            <div class="poster-frame">
-              <p class="poster-meta"><span>02 / TÜBİTAK 2209-B araştırması</span><span>2025</span></p>
-              <p class="poster-title">Sanayiye Yönelik Saha Çözümü ve Test</p>
-              <p class="poster-foot">Python, veri analizi, doğrulama testleri ve raporlama</p>
-            </div>
-          </div>
-          <div class="card-body">
-            <p class="card-meta"><span class="card-category">Araştırma</span><span>2025</span></p>
-            <h3>TÜBİTAK 2209-B Sanayiye Yönelik Araştırma Projesi</h3>
-            <p>Üniversite-sanayi iş birliği kapsamında gerçek bir saha problemine yönelik çözüm geliştirme, doğrulama testleri ve teknik raporlama çalışması.</p>
-            <ul class="tag-list" aria-label="Kullanılan teknolojiler"><li class="tag">Python</li><li class="tag">Veri Analizi</li><li class="tag">Test ve Doğrulama</li></ul>
-            <div class="card-footer">
-              <button class="fav-btn" type="button" aria-pressed="false"><span aria-hidden="true">☆</span> Favorilere ekle</button>
-              <a class="card-link" href="https://github.com/mustafayldrnn" target="_blank" rel="noopener">GitHub <span class="arrow arrow-diag" aria-hidden="true">↗</span></a>
-            </div>
-          </div>
-        </article>
-        <article class="project-card" data-category="web-mobil">
-          <div class="card-poster" aria-hidden="true">
-            <div class="poster-frame">
-              <p class="poster-meta"><span>03 / TypeScript web uygulaması</span><span>2025</span></p>
-              <p class="poster-title">Sınavlara Ortak Çalışma Platformu</p>
-              <p class="poster-foot">Paylaşımlı notlar, birlikte çalışma akışı</p>
-            </div>
-          </div>
-          <div class="card-body">
-            <p class="card-meta"><span class="card-category">Web ve Mobil</span><span>2025</span></p>
-            <h3>kampus-not</h3>
-            <p>Öğrencilerin sınavlara birlikte ve daha düzenli çalışabilmesi için notları ve çalışma kaynaklarını tek yerde toplayan uygulama.</p>
-            <ul class="tag-list" aria-label="Kullanılan teknolojiler"><li class="tag">TypeScript</li><li class="tag">Web Uygulaması</li><li class="tag">Ekip Çalışması</li></ul>
-            <div class="card-footer">
-              <button class="fav-btn" type="button" aria-pressed="false"><span aria-hidden="true">☆</span> Favorilere ekle</button>
-              <a class="card-link" href="https://github.com/mustafayldrnn" target="_blank" rel="noopener">GitHub <span class="arrow arrow-diag" aria-hidden="true">↗</span></a>
-            </div>
-          </div>
-        </article>
-        <article class="project-card" data-category="web-mobil">
-          <div class="card-poster" aria-hidden="true">
-            <div class="poster-frame">
-              <p class="poster-meta"><span>04 / TypeScript örnek uygulama</span><span>2025</span></p>
-              <p class="poster-title">Örnek Bankacılık Uygulaması</p>
-              <p class="poster-foot">Hesap işlemleri, para transferi akışları</p>
-            </div>
-          </div>
-          <div class="card-body">
-            <p class="card-meta"><span class="card-category">Web ve Mobil</span><span>2025</span></p>
-            <h3>pay_ment</h3>
-            <p>Bankacılık işlemlerinin temel akışlarını öğrenmek ve kendimi geliştirmek için yazdığım örnek banka uygulaması.</p>
-            <ul class="tag-list" aria-label="Kullanılan teknolojiler"><li class="tag">TypeScript</li><li class="tag">Uygulama Mimarisi</li></ul>
-            <div class="card-footer">
-              <button class="fav-btn" type="button" aria-pressed="false"><span aria-hidden="true">☆</span> Favorilere ekle</button>
-              <a class="card-link" href="https://github.com/mustafayldrnn" target="_blank" rel="noopener">GitHub <span class="arrow arrow-diag" aria-hidden="true">↗</span></a>
-            </div>
-          </div>
-        </article>
-        <article class="project-card" data-category="java">
-          <div class="card-poster" aria-hidden="true">
-            <div class="poster-frame">
-              <p class="poster-meta"><span>05 / Java konsol uygulaması</span><span>2024</span></p>
-              <p class="poster-title">Komut Satırında Kelime Çevirisi</p>
-              <p class="poster-foot">Konsol girdisi, sözlük veri yapısı</p>
-            </div>
-          </div>
-          <div class="card-body">
-            <p class="card-meta"><span class="card-category">Java</span><span>2024</span></p>
-            <h3>Konsol Tabanlı Çeviri Uygulaması</h3>
-            <p>Kullanıcının girdiği kelimelerin İngilizce karşılıklarını komut satırında gösteren Java uygulaması.</p>
-            <ul class="tag-list" aria-label="Kullanılan teknolojiler"><li class="tag">Java</li><li class="tag">Konsol Uygulaması</li><li class="tag">Veri Yapıları</li></ul>
-            <div class="card-footer">
-              <button class="fav-btn" type="button" aria-pressed="false"><span aria-hidden="true">☆</span> Favorilere ekle</button>
-              <a class="card-link" href="https://github.com/mustafayldrnn" target="_blank" rel="noopener">GitHub <span class="arrow arrow-diag" aria-hidden="true">↗</span></a>
-            </div>
-          </div>
-        </article>
-        <article class="project-card" data-category="topluluk">
-          <div class="card-poster" aria-hidden="true">
-            <div class="poster-frame">
-              <p class="poster-meta"><span>06 / Öğrenci topluluğu</span><span>2024</span></p>
-              <p class="poster-title">Yapay Zekâ ve Siber Güvenlik Topluluğu</p>
-              <p class="poster-foot">Seminerler, eğitimler ve proje koordinasyonu</p>
-            </div>
-          </div>
-          <div class="card-body">
-            <p class="card-meta"><span class="card-category">Topluluk</span><span>2024</span></p>
-            <h3>Topluluk Başkan Yardımcılığı</h3>
-            <p>Yapay zekâ ve siber güvenlik alanlarında seminer ve eğitimler düzenleyip TÜBİTAK ve TEKNOFEST proje çalışmalarında ekip koordinasyonuna katkı sağladım.</p>
-            <ul class="tag-list" aria-label="Kullanılan teknolojiler"><li class="tag">Etkinlik Yönetimi</li><li class="tag">TEKNOFEST</li><li class="tag">Ekip Çalışması</li></ul>
-            <div class="card-footer">
-              <button class="fav-btn" type="button" aria-pressed="false"><span aria-hidden="true">☆</span> Favorilere ekle</button>
-              <a class="card-link" href="https://github.com/mustafayldrnn" target="_blank" rel="noopener">GitHub <span class="arrow arrow-diag" aria-hidden="true">↗</span></a>
-            </div>
-          </div>
-        </article>
-      </div>
+      <p class="empty-state" id="emptyState" hidden></p>
+      <div class="project-grid" id="projectList"></div>
     </section>
 
     <section class="container github-repos" aria-labelledby="repos-title">
       <h2 id="repos-title">GitHub Depoları</h2>
       <p class="section-intro">GitHub hesabımdaki herkese açık depolar.</p>
-      <!-- GitHub REST API'den fetch ile çekilecek -->
-      <p class="status" id="repoStatus" aria-live="polite"></p>
+      <!-- js/github.js: GitHub REST API'den anahtarsız fetch ile çekilir -->
+      <p class="status" id="repoStatus" role="status" aria-live="polite">Depolar yükleniyor…</p>
       <ul class="repo-list" id="repoList"></ul>
     </section>
   </main>
