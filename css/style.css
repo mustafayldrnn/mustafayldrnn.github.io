@@ -922,8 +922,76 @@ a {
   margin-top: 2rem;
 }
 
+/* Kenar boşluklu kapsayıcıda çizilen çizgi içerik genişliğinde kalsın */
+.github-repos.line-reveal::before {
+  left: var(--gutter);
+  right: var(--gutter);
+}
+
 .status {
   margin-top: 1rem;
+  color: var(--muted);
+}
+
+/* Yükleniyor / hata durumu ve boş sonuç */
+.status.is-error,
+.result-count.is-error {
+  color: var(--error);
+}
+
+.empty-state {
+  padding: 3rem 1.5rem;
+  border: 1px dashed var(--line);
+  border-radius: var(--radius);
+  color: var(--muted);
+  text-align: center;
+  margin-bottom: 2.6rem;
+}
+
+#favoritesToggle.active {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* GitHub depo kartları (js/github.js oluşturur) */
+.repo-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  transition: border-color var(--transition), transform var(--transition);
+}
+
+.repo-card:hover {
+  border-color: var(--muted);
+  transform: translateY(-2px);
+}
+
+.repo-name {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 1.15rem;
+  text-decoration: none;
+}
+
+.repo-name:hover {
+  color: var(--accent);
+}
+
+.repo-description {
+  color: var(--muted);
+  flex: 1;
+}
+
+.repo-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.03em;
   color: var(--muted);
 }
 
