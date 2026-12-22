@@ -817,6 +817,30 @@ a {
   margin-top: 0.4rem;
 }
 
+/* Referanslar */
+.ref-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+  gap: 1.25rem;
+  margin-top: 1.6rem;
+}
+
+.ref-item {
+  padding: 1.4rem 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.ref-item h3 {
+  font-size: 1.25rem;
+}
+
+.cv-main .ref-note {
+  margin-top: 1.2rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
 /* ---------- 6) Projeler sayfası ---------- */
 .result-count {
   color: var(--muted);
