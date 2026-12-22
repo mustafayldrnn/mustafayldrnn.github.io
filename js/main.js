@@ -5,7 +5,7 @@
 // Bölümler:
 //  0) Ortak ayarlar (hareket azaltma, dokunmatik ekran)
 //  1) Tema (dairesel geçişli)        5) Spotlight ışığı
-//  2) Mobil menü                     6) Proje filtresi
+//  2) Mobil menü                     6) JSON kartlarına efekt bağlama
 //  3) Yazdırma                       7) Cam başlık
 //  4) Kaydırınca çizgi + içerik      8) Sayfa geçişi yedeği
 
@@ -118,52 +118,61 @@ if (printButton) {
 // Çizgisi (üst kenarlığı) olan kapsayıcılar
 const lineSelectors = ".band, .area-list li, .side-block, .cv-main section + section, .github-repos, .contact-note";
 // Kademeli gelecek içerik grupları: [kapsayıcı, içindeki öğeler]
+// (Proje kartları sonradan JSON'dan geldiği için aşağıdaki "projeler:hazir" olayında eklenir)
 const staggerGroups = [
   [".section-head-row, .split > div:first-child", ":scope > *"],
   [".area-list", ":scope > li"],
-  [".project-grid", ":scope > .project-card"],
   [".cv-main section", ":scope > h2, :scope > p, :scope > .exp-item"],
   [".cv-side", ":scope > img, :scope > dl, :scope > .side-block"],
   [".contact-layout", ":scope > *"],
-  [".github-repos", ":scope > *"],
+  [".github-repos", ":scope > h2, :scope > p"],
 ];
 
-if ("IntersectionObserver" in window && !reduceMotion) {
-  const observer = new IntersectionObserver(function (entries) {
+const canReveal = "IntersectionObserver" in window && !reduceMotion;
+let revealObserver = null;
+
+if (canReveal) {
+  revealObserver = new IntersectionObserver(function (entries) {
     entries.forEach(function (entry) {
       if (!entry.isIntersecting) return;
       entry.target.classList.add("visible", "line-drawn");
-      observer.unobserve(entry.target); // bir kez çalışsın
+      revealObserver.unobserve(entry.target); // bir kez çalışsın
     });
   }, { threshold: 0.1, rootMargin: "0px 0px -40px 0px" });
 
   // Çizgiler
   document.querySelectorAll(lineSelectors).forEach(function (element) {
     element.classList.add("line-reveal");
-    observer.observe(element);
+    revealObserver.observe(element);
   });
 
   // İçerik: grup içinde 70ms aralıkla, çizgiden biraz sonra
   staggerGroups.forEach(function (group) {
     document.querySelectorAll(group[0]).forEach(function (container) {
-      container.querySelectorAll(group[1]).forEach(function (item, index) {
-        // Proje kartlarında satır başına sıfırlansın (2 sütun)
-        const order = item.classList.contains("project-card") ? index % 2 : index;
-        item.style.setProperty("--reveal-delay", 120 + order * 70 + "ms");
-        item.classList.add("reveal");
-        observer.observe(item);
-      });
+      addReveal(container.querySelectorAll(group[1]), 1);
     });
+  });
+}
+
+// Verilen öğelere sırayla belirme animasyonu ekler (columns: satır başına kaç öğe)
+function addReveal(items, columns) {
+  if (!canReveal) return;
+  items.forEach(function (item, index) {
+    const order = index % columns;
+    item.style.setProperty("--reveal-delay", 120 + order * 70 + "ms");
+    item.classList.add("reveal");
+    revealObserver.observe(item);
   });
 }
 
 // ---------- 5) Spotlight: imleci takip eden ışık ----------
 const canUsePointerEffects = !reduceMotion && !isTouch;
 
-if (canUsePointerEffects) {
-  const spotlightItems = document.querySelectorAll(".project-card, .area-list li");
+function addSpotlight(items) {
+  if (!canUsePointerEffects) return;
 
-  spotlightItems.forEach(function (item) {
+  items.forEach(function (item) {
+    if (item.classList.contains("spotlight")) return; // iki kez eklenmesin
     item.classList.add("spotlight");
 
     // Çalışma alanlarında yalnızca üst çizgi parlar: ayrı bir çizgi öğesi ekle
@@ -190,95 +199,15 @@ if (canUsePointerEffects) {
   });
 }
 
-// ---------- 6) Proje filtresi (kategori düğmeleri) ----------
-const filterButtons = document.getElementById("filterButtons");
-const projectList = document.getElementById("projectList");
-const projectStatus = document.getElementById("projectStatus");
+addSpotlight(document.querySelectorAll(".area-list li"));
 
-function applyFilter(category) {
-  const cards = projectList.querySelectorAll(".project-card");
-  let visibleCount = 0;
-
-  cards.forEach(function (card) {
-    const show = category === "all" || card.dataset.category === category;
-    card.classList.toggle("is-hidden", !show);
-    if (show) visibleCount++;
-  });
-
-  projectStatus.textContent = visibleCount + " / " + cards.length + " proje gösteriliyor";
-}
-
-function setActiveChip(activeChip) {
-  filterButtons.querySelectorAll(".chip").forEach(function (chip) {
-    const isActive = chip === activeChip;
-    chip.classList.toggle("active", isActive);
-    chip.setAttribute("aria-pressed", String(isActive));
-  });
-}
-
-if (filterButtons && projectList) {
-  const cards = Array.from(projectList.querySelectorAll(".project-card"));
-
-  filterButtons.addEventListener("click", function (event) {
-    const chip = event.target.closest(".chip");
-    if (!chip || chip.classList.contains("active")) return;
-
-    const category = chip.dataset.filter;
-    setActiveChip(chip);
-
-    // Kaydırma animasyonu bekleyen kartlar varsa hemen görünür yap
-    cards.forEach(function (card) {
-      card.classList.add("visible");
-    });
-
-    if (reduceMotion) {
-      applyFilter(category);
-      return;
-    }
-
-    if (supportsViewTransition) {
-      // Her karta geçici bir isim: tarayıcı eski ve yeni yerlerini eşleyip kaydırır
-      cards.forEach(function (card, index) {
-        card.style.viewTransitionName = "proje-" + index;
-        card.style.viewTransitionClass = "filter-card";
-      });
-
-      const transition = document.startViewTransition(function () {
-        applyFilter(category);
-      });
-
-      transition.finished.finally(function () {
-        cards.forEach(function (card) {
-          card.style.viewTransitionName = "";
-          card.style.viewTransitionClass = "";
-        });
-      });
-      return;
-    }
-
-    // Yedek: gidecek kartlar solar, sonra liste güncellenir ve kalanlar belirir
-    const leaving = cards.filter(function (card) {
-      return !card.classList.contains("is-hidden") && category !== "all" && card.dataset.category !== category;
-    });
-    leaving.forEach(function (card) {
-      card.classList.add("is-leaving");
-    });
-
-    setTimeout(function () {
-      leaving.forEach(function (card) {
-        card.classList.remove("is-leaving");
-      });
-      applyFilter(category);
-      cards.forEach(function (card) {
-        if (!card.classList.contains("is-hidden")) {
-          card.classList.remove("is-entering");
-          void card.offsetWidth; // animasyonu yeniden başlat
-          card.classList.add("is-entering");
-        }
-      });
-    }, leaving.length ? 220 : 0);
-  });
-}
+// ---------- 6) JSON'dan gelen kartlara efektleri bağla ----------
+// js/projeler.js kartları oluşturunca "projeler:hazir" olayını gönderir.
+document.addEventListener("projeler:hazir", function (event) {
+  const cards = event.detail.cards;
+  addSpotlight(cards);
+  addReveal(cards, 2);
+});
 
 // ---------- 7) Cam efektli başlık (20px kaydırınca) ----------
 const siteHeader = document.querySelector(".site-header");
