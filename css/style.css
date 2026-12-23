@@ -1087,6 +1087,15 @@ a {
   font-weight: 600;
 }
 
+/* Başarı mesajı kısa bir animasyonla gelir (js/form.js .is-shown ekler) */
+.form-success.is-shown {
+  animation: fadeUp 500ms var(--ease-out, ease) both;
+}
+
+.char-count.is-limit {
+  color: var(--error);
+}
+
 .contact-info {
   padding-left: clamp(0rem, 5vw, 4rem);
   border-left: 1px solid var(--line);
